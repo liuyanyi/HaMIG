@@ -1,0 +1,30 @@
+# HaMIG proposed interface, not runnable until hamig-runtime is implemented.
+# Host prerequisites: NVIDIA Container Toolkit, hamigd, registered hamig runtime.
+# No generated override file. Use the original `docker compose up -d`.
+# Models and image must be set for the target machine. Assumes compatible vLLM entrypoint.
+services:
+  model-a:
+    image: ${VLLM_IMAGE:?set VLLM_IMAGE}
+    runtime: hamig
+    restart: unless-stopped
+    environment:
+      HAMIG_SLICE: "0:40g"
+      HAMIG_NAME: model-a
+    volumes:
+      - ${MODELS_DIR:-/data/models}:/models:ro
+    ports:
+      - "8001:8000"
+    command: ["--model", "/models/model-a", "--gpu-memory-utilization", "0.9"]
+  model-b:
+    image: ${VLLM_IMAGE:?set VLLM_IMAGE}
+    runtime: hamig
+    restart: unless-stopped
+    environment:
+      HAMIG_SLICE: "0:24g"
+      HAMIG_COMPUTE: "30"
+      HAMIG_NAME: model-b
+    volumes:
+      - ${MODELS_DIR:-/data/models}:/models:ro
+    ports:
+      - "8002:8000"
+    command: ["--model", "/models/model-b", "--gpu-memory-utilization", "0.9"]
