@@ -79,3 +79,5 @@
 | 短命令冲突、名称归属 | 安装前检查、不覆盖，保留 hamig，文档明确非官方、发布前命名复核 |
 
 发布使用 GitHub Actions + GoReleaser；单元和普通集成测试可在普通 CI 跑，真实 GPU 验收使用独立有 GPU 的 runner/手工受控流程。发布版本携带兼容矩阵、上游 commit、构建哈希、许可证和 NOTICE、升级/卸载/回滚说明。默认仅使用验证过的 runtime build，不宣称全部 CUDA 版本兼容。
+
+[M0 单卡测试包与运行方法](../m0/README.md)
